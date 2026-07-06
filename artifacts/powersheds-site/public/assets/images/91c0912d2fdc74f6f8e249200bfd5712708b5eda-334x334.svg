@@ -1,0 +1,22 @@
+<svg viewBox="0 0 333.54 333.54" xmlns="http://www.w3.org/2000/svg" id="dots">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: none;
+        stroke: #272425;
+        stroke-linejoin: round;
+        stroke-width: 2px;
+      }
+    </style>
+  </defs>
+  <ellipse transform="translate(-98.93 73.08) rotate(-28.3)" ry="21.11" rx="13.83" cy="232.77" cx="95.48" class="cls-1"></ellipse>
+  <path d="m79.97,222.97c0-10.23,14.13-16.39,22.83-12.67,8.7,3.72,15.76,15.04,15.76,25.27s-14.37,19.44-23.08,15.72" class="cls-1"></path>
+  <ellipse transform="translate(-45.05 125.68) rotate(-28.3)" ry="21.11" rx="13.83" cy="152.2" cx="226.75" class="cls-1"></ellipse>
+  <path d="m226.75,170.73c8.7,3.72,23.08-5.49,23.08-15.72s-7.06-21.54-15.76-25.27c-8.7-3.72-22.83,2.44-22.83,12.67" class="cls-1"></path>
+  <circle r="9.7" cy="257.73" cx="210.11" class="cls-1"></circle>
+  <path d="m94.08,209.21s-6.8-44.91,15.87-82.45c16.61-25.25,31.85-51.66,65.41-59.39,9.68-2.23,19.95-1.57,28.9,2.74,12.81,6.18,21.57,19.06,20.06,62.38" class="cls-1"></path>
+  <path d="m107.77,213.38s-2.35-45.55,21.59-84.57c21.31-34.73,45.48-54.91,79.81-55.82,0,0,29.79,10.85,29.79,59.9" class="cls-1"></path>
+  <path d="m216.07,250.08l28.68-19.41s-9.39-39.45-10.59-59.11" class="cls-1"></path>
+  <polyline points="219.81 257.73 253.82 234.6 242.08 167.72" class="cls-1"></polyline>
+  <ellipse transform="translate(-45.05 125.68) rotate(-28.3)" ry="6.11" rx="4" cy="152.2" cx="226.75" class="cls-1"></ellipse>
+</svg>

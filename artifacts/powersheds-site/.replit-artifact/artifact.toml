@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Powersheds Homepage"
+version = "1.0.0"
+id = "artifacts/powersheds-site"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 20555
+
+[services.development]
+run = "pnpm --filter @workspace/powersheds-site run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/powersheds-site", "run", "build" ]
+publicDir = "artifacts/powersheds-site/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20555"
+BASE_PATH = "/"

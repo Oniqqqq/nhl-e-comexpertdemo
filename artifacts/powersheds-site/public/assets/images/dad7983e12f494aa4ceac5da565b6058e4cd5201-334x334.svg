@@ -1,0 +1,18 @@
+<svg viewBox="0 0 333.54 333.54" xmlns="http://www.w3.org/2000/svg" id="dots">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: none;
+        stroke: #242424;
+        stroke-linejoin: round;
+        stroke-width: 2px;
+      }
+    </style>
+  </defs>
+  <polygon points="126.49 203.88 46.76 163.4 86.81 142.83 166.77 183.8 126.49 203.88" class="cls-1"></polygon>
+  <polyline points="86.65 183.65 86.65 210.95 166.77 251.27 166.77 183.8" class="cls-1"></polyline>
+  <polyline points="153.65 177.08 166.77 170.47 166.77 102.68 86.81 142.83 46.76 122.92 126.71 82.28 166.77 102.68" class="cls-1"></polyline>
+  <polygon points="207.06 203.88 286.78 163.4 246.73 142.83 166.77 183.8 207.06 203.88" class="cls-1"></polygon>
+  <polyline points="246.9 183.65 246.9 210.95 166.77 251.27 166.77 183.8" class="cls-1"></polyline>
+  <polyline points="179.89 177.08 166.77 170.47 166.77 102.68 246.73 142.83 286.78 122.92 206.83 82.28 166.77 102.68" class="cls-1"></polyline>
+</svg>

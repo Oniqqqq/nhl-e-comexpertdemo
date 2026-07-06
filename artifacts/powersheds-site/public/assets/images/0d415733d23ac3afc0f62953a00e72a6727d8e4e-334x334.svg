@@ -1,0 +1,72 @@
+<svg viewBox="0 0 333.54 333.54" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" id="dots">
+  <defs>
+    <style>
+      .cls-1 {
+        clip-path: url(#clippath);
+      }
+
+      .cls-2 {
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .cls-2, .cls-3, .cls-4, .cls-5 {
+        fill: none;
+      }
+
+      .cls-2, .cls-3, .cls-5 {
+        stroke-width: 2px;
+      }
+
+      .cls-2, .cls-4 {
+        stroke: #fff;
+      }
+
+      .cls-3 {
+        stroke: #272425;
+      }
+
+      .cls-3, .cls-4 {
+        stroke-miterlimit: 10;
+      }
+
+      .cls-4 {
+        stroke-width: 4px;
+      }
+
+      .cls-5 {
+        font-family: ArticulatCF-Bold, 'Articulat CF';
+        font-size: 82.82px;
+        font-weight: 700;
+        stroke: #000;
+      }
+    </style>
+    <clipPath id="clippath">
+      <polygon points="401.59 550.66 482.87 431.43 604.69 491.17 523.43 610.38 401.59 550.66" class="cls-2"></polygon>
+    </clipPath>
+  </defs>
+  <g>
+    <text transform="translate(134.75 215.15) rotate(-30) scale(1.15 .87) skewX(-23.41)" class="cls-5"><tspan y="0" x="0">10</tspan></text>
+    <path d="m174.8,68.62s-27.29,55.38-67.9,85.07c.8,58.91,24.08,125.04,68.7,121.67,53.11-62.25,65.32-137.82,68.05-200.73,0-.03-.03-.05-.05-.03-1.28.91-26.29,17.94-68.81-5.98Z" class="cls-3"></path>
+    <path d="m145.67,265.66c-55.45-20.13-55.78-121.92-55.78-121.92,0,0,28.89-14.45,68.22-85.23,0,0,39.16,25.52,68.86,6.26l16.69,9.79" class="cls-3"></path>
+  </g>
+  <g>
+    <g class="cls-1">
+      <g>
+        <ellipse transform="translate(-72.9 99.94) rotate(-15.58)" ry="2.46" rx="3.22" cy="316.49" cx="328.95" class="cls-4"></ellipse>
+        <ellipse transform="translate(-70.87 99.5) rotate(-15.58)" ry="2.46" rx="3.22" cy="308.86" cx="328.32" class="cls-4"></ellipse>
+        <ellipse transform="translate(-71.81 102.42) rotate(-15.58)" ry="2.46" rx="3.22" cy="313.76" cx="338.54" class="cls-4"></ellipse>
+        <ellipse transform="translate(-76.01 97.93) rotate(-15.58)" ry="2.46" rx="3.22" cy="326.88" cx="320.04" class="cls-4"></ellipse>
+        <ellipse transform="translate(-76.95 100.86) rotate(-15.58)" ry="2.46" rx="3.22" cy="331.77" cx="330.25" class="cls-4"></ellipse>
+        <ellipse transform="translate(-73.99 97.49) rotate(-15.58)" ry="2.46" rx="3.22" cy="319.25" cx="319.42" class="cls-4"></ellipse>
+        <ellipse transform="translate(-74.93 100.41) rotate(-15.58)" ry="2.46" rx="3.22" cy="324.14" cx="329.63" class="cls-4"></ellipse>
+        <ellipse transform="translate(-69.78 101.95) rotate(-15.58)" ry="2.46" rx="3.22" cy="306.1" cx="337.85" class="cls-4"></ellipse>
+        <ellipse transform="translate(-67.76 101.51) rotate(-15.58)" ry="2.46" rx="3.22" cy="298.47" cx="337.23" class="cls-4"></ellipse>
+        <ellipse transform="translate(-79.13 95.92) rotate(-15.58)" ry="2.46" rx="3.22" cy="337.26" cx="311.13" class="cls-4"></ellipse>
+        <ellipse transform="translate(-77.11 95.48) rotate(-15.58)" ry="2.46" rx="3.22" cy="329.64" cx="310.51" class="cls-4"></ellipse>
+        <ellipse transform="translate(-78.05 98.4) rotate(-15.58)" ry="2.46" rx="3.22" cy="334.53" cx="320.72" class="cls-4"></ellipse>
+      </g>
+    </g>
+    <polygon points="401.59 550.66 482.87 431.43 604.69 491.17 523.43 610.38 401.59 550.66" class="cls-2"></polygon>
+  </g>
+</svg>
