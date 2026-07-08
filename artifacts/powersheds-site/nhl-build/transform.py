@@ -1077,17 +1077,19 @@ if rv_anchor >= 0:
     html = html[:c_tag_end] + cards + html[c_end - len("</div>"):]
 
 # ============================================================
-# 23. Callout: оплата / доставка / поддержка
+# 23. Callout: оплата / доставка / поддержка — секция удаляется целиком
 # ============================================================
-replace_once(">Secure & Flexible Payment options</h6>", ">Лизинг и рассрочка</h6>", "callout h1")
-replace_once("<p>Spread the cost of your purchase with our flexible payment options.</p>",
-             "<p>Рассрочка за счёт компании и лизинговые программы с банками-партнёрами.</p>", "callout p1")
-replace_once(">Free & Fast Delivery</h6>", ">Быстрая поставка</h6>", "callout h2")
-replace_once("<p>Pick a delivery date on many of our garden buildings.</p>",
-             "<p>Более 3 000 позиций на складе — отгрузка по России и СНГ без ожидания.</p>", "callout p2")
-replace_once(">Customer Help Centre</h6>", ">Сервисная поддержка</h6>", "callout h3")
-replace_once("<p>Expert advice and support from our UK customer service team.</p>",
-             "<p>Подбор оборудования, консультации технологов и запчасти — эксперты НХЛ на связи.</p>", "callout p3")
+co_i = html.find("Secure & Flexible Payment options")
+check("callout anchor", co_i >= 0)
+if co_i >= 0:
+    s = html.rfind("<section", 0, co_i)
+    depth = 0
+    for m in re.finditer(r"<section\b|</section>", html[s:]):
+        depth += 1 if m.group(0).startswith("<section") else -1
+        if depth == 0:
+            html = html[:s] + html[s + m.end():]
+            break
+check("callout removed", "Secure & Flexible Payment" not in html)
 
 # ============================================================
 # 24. Newsletter
@@ -1105,27 +1107,11 @@ replace_span(
     "newsletter policy")
 
 # ============================================================
-# 25. Футер: контакты, колонки ссылок, соцсети, реквизиты
+# 25. Футер — редизайн: карточка с вырезанными уголками + силуэт
 # ============================================================
-replace_once('<a href="tel:01274036577">01274 036577</a>',
-             '<a href="tel:+78312883884">+7 831 2-883-884</a>', "footer phone")
-replace_once(">Mon-Fri, 9am - 4:30pm</small>", ">Пн–Пт, 9:00 – 17:30</small>", "footer hours")
-replace_once('<a href="mailto:hello@powersheds.com">hello@powersheds.com</a>',
-             '<a href="mailto:nhl@gk-nhl.ru">nhl@gk-nhl.ru</a>', "footer email")
-
 F_ARROW = ('<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" '
-           'stroke="currentColor" aria-hidden="true" class="inline h-3 w-3">'
+           'stroke="currentColor" aria-hidden="true" class="inline h-3 w-3 shrink-0">'
            '<path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/></svg>')
-
-
-def footer_li(label, href):
-    words = label.split(" ")
-    head = " ".join(words[:-1])
-    last = words[-1]
-    return (f'<li><a class="text-base leading-6 font-bold hover:text-gray-900" href="{href}">'
-            f'<span class="flex items-center gap-1"><span>{head} '
-            f'<span class="whitespace-nowrap">{last} {F_ARROW}</span></span></span></a></li>')
-
 
 FOOTER_COL1 = [
     ("Хлебопекарное оборудование", f"{GK}/equipment/khlebopekarnoe-i-konditerskoe/"),
@@ -1142,82 +1128,113 @@ FOOTER_COL2 = [
     ("Услуги технологов", f"{GK}/uslugi-tehnologov/"),
     ("Мастер-классы", f"{GK}/uslugi-tehnologov/master-klassy/"),
     ("Финансовые решения", f"{GK}/service/finance/"),
+]
+FOOTER_COL3 = [
     ("Новости компании", f"{GK}/events/news/"),
     ("О компании", f"{GK}/company/nhl/"),
     ("Работа в НХЛ", f"{GK}/company/job/"),
     ("Контакты", f"{GK}/contacts/maps/"),
 ]
 
-cols_anchor = html.find('<div class="grid gap-primary sm:grid-flow-col lg:col-auto">')
-check("footer link cols", cols_anchor >= 0)
-if cols_anchor >= 0:
-    cols_end = find_div_block(cols_anchor)
-    new_cols = ('<div class="grid gap-primary sm:grid-flow-col lg:col-auto">'
-                '<div><ul class="space-y-3">' + "".join(footer_li(*x) for x in FOOTER_COL1) + "</ul></div>"
-                '<div><ul class="space-y-3">' + "".join(footer_li(*x) for x in FOOTER_COL2) + "</ul></div>"
-                "</div>")
-    html = html[:cols_anchor] + new_cols + html[cols_end:]
-
-# PEFC-блок → vertical company logo in footer
-i = html.find("/assets/images/37415c1767660062e61f8354efef28c4e66b1682-1024x1525.png")
-check("pefc img", i >= 0)
-if i >= 0:
-    img_start = html.rfind("<img", 0, i)
-    img_end = html.find("/>", i) + 2
-    new_logo = ('<div style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); border-radius: 12px; padding: 16px 24px; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 4px 24px rgba(0,0,0,0.2);">'
-                '<img loading="lazy" decoding="async" class="h-16 w-auto" src="/assets/images/nhl/logo_vert.svg" alt="ГК НХЛ — логотип" style="filter: brightness(0) invert(1);" />'
-                '</div>')
-    html = (html[:img_start] + new_logo + html[img_end:])
-replace_once("<p>Please ask about our PEFC certified products</p>",
-             "<p>Входим в ТОП-3 поставщиков хлебопекарного оборудования России</p>", "pefc text")
-
-# Соцсети: VK ×2, RuTube, Max
-def social_badge(label, href, text):
-    return (f'<a href="{href}" title="{label}">'
-            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="h-5 w-auto" aria-label="{label}">'
-            f'<rect width="24" height="24" rx="5" fill="currentColor"/>'
-            f'<text x="12" y="15.5" text-anchor="middle" font-size="8.5" font-weight="bold" '
-            f'fill="#fff" font-family="Arial, sans-serif">{text}</text></svg></a>')
+SOCIALS = [
+    ("ВКонтакте — хлебопечение", "https://vk.com/nhl_hleb", "VK"),
+    ("ВКонтакте — мясопереработка", "https://vk.com/nhl_meat", "VK·M"),
+    ("RuTube-канал", "https://rutube.ru/channel/25826706/", "RT"),
+    ("Мессенджер Max", "https://max.ru/join/g-rtERfQhoHcmQ-2YoOABL1bjXZvpYLBzDs3Wqu-kkc", "MAX"),
+]
 
 
-soc_anchor = html.find('<a href="https://uk.linkedin.com/company/powersheds-ltd">')
-check("socials", soc_anchor >= 0)
-if soc_anchor >= 0:
-    soc_end_marker = html.find("</a>", html.find("Pinterest", soc_anchor)) + len("</a>")
-    socials = (social_badge("ВКонтакте — хлебопечение", "https://vk.com/nhl_hleb", "VK")
-               + social_badge("ВКонтакте — мясопереработка", "https://vk.com/nhl_meat", "VK·M")
-               + social_badge("RuTube-канал", "https://rutube.ru/channel/25826706/", "RT")
-               + social_badge("Мессенджер Max", "https://max.ru/join/g-rtERfQhoHcmQ-2YoOABL1bjXZvpYLBzDs3Wqu-kkc", "MAX"))
-    html = html[:soc_anchor] + socials + html[soc_end_marker:]
+def footer_col(title, items):
+    lis = "".join(
+        f'<a href="{href}">{label}{F_ARROW}</a>' for label, href in items
+    )
+    return f'<div data-nhl-footer-col><div data-nhl-footer-col-title>{title}</div>{lis}</div>'
 
-# Юридический низ
-legal_anchor = html.find('<a class="text-xs" href="/policies/terms-of-service"')
-check("legal list", legal_anchor >= 0)
-if legal_anchor >= 0:
-    ul_start = html.rfind("<ul", 0, legal_anchor)
-    ul_end = html.find("</ul>", legal_anchor) + len("</ul>")
-    new_ul = ('<ul class="flex flex-wrap justify-center gap-primary md:justify-start md:gap-primary2x">'
-              f'<li><a class="text-xs" href="{GK}/policy/"><span class="flex items-center gap-1">'
-              '<span>Политика конфиденциальности</span></span></a></li>'
-              f'<li><a class="text-xs" href="{GK}/company/rekvizity/"><span class="flex items-center gap-1">'
-              '<span>Реквизиты компании</span></span></a></li></ul>')
-    html = html[:ul_start] + new_ul + html[ul_end:]
 
-replace_once("<p>© 2025 | Powersheds Ltd. is a company registered in England (Company No. 11790351). All rights reserved</p>",
-             "<p>© 2026 | ООО «НХ-Логистик» (ГК «НХЛ»). Все права защищены</p>", "copyright")
-replace_once("<p>Powersheds Ltd, 21 Commondale Way, Euroway Trading Estate, Bradford, BD4 6SF </p>",
-             "<p>603003, г. Нижний Новгород, ул. Свободы, д. 63 · ИНН 5257154509</p>", "address")
+def social_icon(label, href, text):
+    return (f'<a href="{href}" title="{label}" aria-label="{label}">'
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">'
+            f'<text x="16" y="20" text-anchor="middle" font-size="10" font-weight="700" '
+            f'fill="currentColor" font-family="Arial, sans-serif">{text}</text></svg></a>')
 
-dv_i = html.find("Interest free credit agreements")
-check("dividebuy legal", dv_i >= 0)
-if dv_i >= 0:
-    d_start = html.rfind('<div class="portableText mb-primary2x text-xs">', 0, dv_i)
-    d_end = find_div_block(d_start)
-    html = (html[:d_start]
-            + '<div class="portableText mb-primary2x text-xs"><small class="text-xs">'
-            "Рассрочка и лизинг предоставляются банками-партнёрами и лизинговыми компаниями. "
-            "Подробности уточняйте у менеджеров ГК «НХЛ».</small></div>"
-            + html[d_end:])
+
+footer_start = html.find('<footer')
+check("footer tag", footer_start >= 0)
+footer_end = html.find('</footer>') + len('</footer>')
+check("footer end", footer_end > footer_start)
+
+new_footer = (
+    '<footer aria-labelledby="footer-heading" data-nhl-footer class="theme-dark bg-background text-foreground relative">'
+    '<h2 id="footer-heading" class="sr-only">Футер</h2>'
+    '<div data-nhl-footer-inner class="pt-primary2x md:pt-primary3x pb-primary md:pb-primary2x pl-primary-1/2 md:pl-primary lg:pl-primary2x pr-primary-1/2 md:pr-primary lg:pr-primary2x">'
+
+    # верх: логотип + CTA слева, соцсети справа
+    '<div class="flex flex-wrap items-start justify-between gap-primary2x pb-primary2x">'
+    '<div class="space-y-primary max-w-md">'
+    '<img loading="lazy" decoding="async" class="h-9 w-auto" src="/assets/images/nhl/mini.svg" alt="ГК «НХЛ»" />'
+    '<div class="portableText prose"><h3 class="text-2xl md:text-3xl font-medium tracking-tight">'
+    'Подпишитесь на новости и акции ГК «НХЛ»</h3></div>'
+    '<form method="post" action="#" data-nhl-form>'
+    '<div class="w-full max-w-sm space-y-primary theme-grey inline-block">'
+    '<fieldset class="space-y-primary disabled:cursor-not-allowed disabled:opacity-50">'
+    '<div class="relative flex items-stretch justify-stretch rounded-full p-1 theme-grey bg-background text-foreground">'
+    '<div class="relative inline-flex grow">'
+    '<input type="email" class="rounded-full bg-background text-foreground border-background border w-full '
+    'placeholder:text-foreground/50 transparent focus:text-foreground disabled:bg-background '
+    'disabled:cursor-not-allowed text-sm px-3.5 py-3" name="email" placeholder="Ваш e-mail" autocomplete="email" id="email" />'
+    '<label class="sr-only" for="email">Email</label></div>'
+    '<button class="group/button button inline-block text-center py-3 md:py-4 rounded-full no-underline items-center '
+    'disabled:cursor-not-allowed disabled:opacity-40 duration-300 transition-all font-medium focus:outline-none '
+    'focus:ring-2 focus:ring-offset-2 px-5 md:px-7 border border-primary text-xs md:text-sm justify-center '
+    'disabled:hover:bg-primary disabled:hover:text-primary-foreground disabled:hover:border-primary hover:bg-accent '
+    'hover:border-accent hover:text-black theme-dark bg-background text-foreground w-1/3 md:w-auto" type="submit">'
+    f'Подписаться{F_ARROW}</button></div></fieldset></div></form>'
+    '<div class="portableText prose text-xs opacity-70"><p>Подписываясь на рассылку, вы соглашаетесь с '
+    f'<a class="font-bold text-current underline transition-opacity duration-200 hover:opacity-60" href="{GK}/policy/">'
+    'политикой конфиденциальности</a>. Отписаться можно в любой момент.</p></div>'
+    '</div>'
+    '<div class="flex flex-col items-end gap-primary">'
+    '<div data-nhl-footer-badge>'
+    '<img src="/assets/images/nhl/cup.svg" alt="" style="filter: brightness(0) invert(1);" />'
+    '<span>ТОП-3 поставщик хлебопекарного оборудования России</span></div>'
+    '<div data-nhl-footer-social class="flex items-center gap-2">'
+    + "".join(social_icon(*s) for s in SOCIALS) +
+    '</div></div>'
+    '</div>'
+
+    # средняя часть: контакты + 3 колонки ссылок
+    '<div class="grid grid-cols-2 gap-primary2x border-t border-white/10 pt-primary2x md:grid-cols-5">'
+    '<div class="col-span-2 space-y-primary md:col-span-2">'
+    '<div data-nhl-footer-col-title>Контакты</div>'
+    '<div class="space-y-1 text-sm">'
+    '<a href="tel:+78312883884" class="block font-medium text-foreground no-underline">+7 831 2-883-884</a>'
+    '<div class="opacity-60">Пн–Пт, 9:00 – 17:30</div></div>'
+    '<a href="mailto:nhl@gk-nhl.ru" class="block text-sm font-medium text-foreground no-underline">nhl@gk-nhl.ru</a>'
+    f'<a href="{GK}/contacts/maps/" class="inline-flex items-center gap-1 text-sm font-medium text-foreground no-underline">'
+    f'603003, г. Нижний Новгород, ул. Свободы, д. 63{F_ARROW}</a>'
+    '</div>'
+    + footer_col("Оборудование", FOOTER_COL1)
+    + footer_col("Услуги", FOOTER_COL2)
+    + footer_col("Компания", FOOTER_COL3) +
+    '</div>'
+
+    # низ: юр. блок
+    '<div class="mt-primary2x flex flex-col gap-primary border-t border-white/10 pt-primary md:flex-row md:items-center md:justify-between">'
+    '<ul class="flex flex-wrap gap-primary text-xs opacity-70">'
+    f'<li><a href="{GK}/policy/" class="no-underline hover:opacity-100">Политика конфиденциальности</a></li>'
+    f'<li><a href="{GK}/company/rekvizity/" class="no-underline hover:opacity-100">Реквизиты компании</a></li>'
+    '</ul>'
+    '<div class="text-xs opacity-70 md:text-right">'
+    '<p>© 2026 · ООО «НХ-Логистик» (ГК «НХЛ»). Все права защищены</p>'
+    '<p>ИНН 5257154509</p></div></div>'
+    '<p class="pt-primary text-xs opacity-40">Рассрочка и лизинг предоставляются банками-партнёрами и '
+    'лизинговыми компаниями. Подробности уточняйте у менеджеров ГК «НХЛ».</p>'
+
+    '</div>'  # data-nhl-footer-inner
+    '</footer>'
+)
+
+html = html[:footer_start] + new_footer + html[footer_end:]
 
 # ============================================================
 # 26. Чистка: Bazaarvoice-CSS, скрипт анимаций

@@ -585,6 +585,42 @@
     });
   }
 
+  /* ========================================================
+     ФУТЕР: SVG-маска с вырезанными скруглёнными уголками
+  ======================================================== */
+  function initFooterNotch() {
+    var el = $('[data-nhl-footer]');
+    if (!el) return;
+    function apply() {
+      var w = el.offsetWidth;
+      var h = el.offsetHeight;
+      if (!w || !h) return;
+      var cs = getComputedStyle(el);
+      var r = parseFloat(cs.getPropertyValue('--notch')) || 22;
+      /* Вогнутые ("вырезанные") уголки: в каждом углу треугольник center→start→(дуга)→end
+         вычитается (evenodd) из прямоугольника; дуга центрирована в самой угловой точке,
+         поэтому контур "проваливается" внутрь формы — эффект как у Supaste. */
+      function corner(cx, cy, sx, sy, ex, ey) {
+        return 'M ' + cx + ' ' + cy + ' L ' + sx + ' ' + sy
+          + ' A ' + r + ' ' + r + ' 0 0 1 ' + ex + ' ' + ey + ' Z';
+      }
+      var d = corner(0, 0, r, 0, 0, r)
+        + ' ' + corner(w, 0, w, r, w - r, 0)
+        + ' ' + corner(w, h, w - r, h, w, h - r)
+        + ' ' + corner(0, h, 0, h - r, r, h);
+      var full = 'M 0 0 H ' + w + ' V ' + h + ' H 0 Z';
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '">'
+        + '<path fill="#fff" fill-rule="evenodd" d="' + full + ' ' + d + '"/></svg>';
+      var url = 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
+      el.style.setProperty('--nhl-notch-mask', url);
+    }
+    apply();
+    window.addEventListener('resize', apply);
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(apply).observe(el);
+    }
+  }
+
   function init() {
     initHeader();
     initNav();
@@ -597,6 +633,7 @@
     initSupport();
     initForm();
     initSmoothScroll();
+    initFooterNotch();
   }
 
   if (document.readyState === 'loading') {

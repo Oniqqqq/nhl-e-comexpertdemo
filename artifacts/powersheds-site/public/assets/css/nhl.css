@@ -62,3 +62,80 @@ html {
 [data-nhl-panel] .theme-grey.bg-background img {
   background: #fff;
 }
+
+/* ============================================================
+   ФУТЕР: карточка с вырезанными уголками + силуэт-подпись
+   ============================================================ */
+[data-nhl-footer] {
+  --notch: 22px;
+  position: relative;
+  overflow: hidden;
+  margin: 0 var(--notch);
+  border-radius: var(--notch);
+  -webkit-mask-image: var(--nhl-notch-mask);
+  mask-image: var(--nhl-notch-mask);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+@media (min-width: 768px) {
+  [data-nhl-footer] { --notch: 36px; margin: 0 var(--notch); }
+}
+
+[data-nhl-footer-inner] {
+  position: relative;
+  z-index: 1;
+}
+
+[data-nhl-footer-badge] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  border: 1px solid hsla(0, 0%, 100%, 0.14);
+  border-radius: 999px;
+  padding: 0.4rem 1rem 0.4rem 0.5rem;
+  font-size: 0.75rem;
+}
+[data-nhl-footer-badge] img {
+  height: 1.5rem;
+  width: 1.5rem;
+  flex-shrink: 0;
+}
+
+[data-nhl-footer-social] a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.25rem;
+  width: 2.25rem;
+  border-radius: 999px;
+  border: 1px solid hsla(0, 0%, 100%, 0.14);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+[data-nhl-footer-social] a:hover {
+  border-color: hsla(0, 0%, 100%, 0.4);
+  background: hsla(0, 0%, 100%, 0.06);
+}
+[data-nhl-footer-social] svg {
+  height: 1.1rem;
+  width: 1.1rem;
+}
+
+[data-nhl-footer-col] a {
+  display: block;
+  padding: 0.3rem 0;
+  color: hsla(0, 0%, 100%, 0.62);
+  font-size: 0.875rem;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+[data-nhl-footer-col] a:hover {
+  color: #fff;
+}
+[data-nhl-footer-col-title] {
+  font-family: "Unbounded", "Inter", sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: hsla(0, 0%, 100%, 0.4);
+  margin-bottom: 0.9rem;
+}
