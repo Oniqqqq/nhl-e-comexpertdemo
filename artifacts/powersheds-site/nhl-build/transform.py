@@ -1136,11 +1136,19 @@ FOOTER_COL3 = [
     ("Контакты", f"{GK}/contacts/maps/"),
 ]
 
+SOCIAL_ICON_VK = ('<path d="M27.87 10.72c.19-.63 0-1.1-.9-1.1h-2.98c-.75 0-1.1.4-1.29.83 0 0-1.51 3.69-3.65 6.08-.69.7-1 .92-1.37.92-.19 0-.46-.22-.46-.85v-6.08c0-.76-.22-1.1-.85-1.1h-4.7c-.48 0-.76.35-.76.68 0 .72 1.07.88 1.18 2.9v4.39c0 .96-.17 1.14-.55 1.14-1 0-3.44-3.71-4.89-7.95-.29-.82-.57-1.15-1.32-1.15H2.36c-.85 0-1.02.4-1.02.83 0 .78.99 4.7 4.63 9.88 2.43 3.55 5.85 5.47 8.97 5.47 1.88 0 2.11-.42 2.11-1.14v-2.63c0-.85.18-1.01.78-1.01.44 0 1.2.22 2.97 1.94 2.02 2.04 2.36 2.96 3.49 2.96h2.98c.85 0 1.27-.42.02-1.7-1.9-2.37-1.96-2.44-.35-4.65 1.97-2.42 4.5-6.53 4.7-7.63" fill="currentColor"/>'
+                    )
+SOCIAL_ICON_RUTUBE = ('<path d="M16 4.5C9.65 4.5 4.5 9.65 4.5 16S9.65 27.5 16 27.5 27.5 22.35 27.5 16 22.35 4.5 16 4.5Zm0 2c5.25 0 9.5 4.25 9.5 9.5s-4.25 9.5-9.5 9.5S6.5 21.25 6.5 16 10.75 6.5 16 6.5Z" fill="currentColor"/>'
+                       '<path d="M13 11.2v9.6c0 .5.55.82 1 .58l8.7-4.8c.46-.26.46-.9 0-1.16l-8.7-4.8c-.45-.24-1 .08-1 .58Z" fill="currentColor"/>'
+                       )
+SOCIAL_ICON_MAX = ('<path d="M9 21.5V10.5C9 9.67 9.67 9 10.5 9h11c.83 0 1.5.67 1.5 1.5v7c0 .83-.67 1.5-1.5 1.5H14l-3.6 3.15c-.5.44-1.4.09-1.4-.65Z" fill="currentColor"/>'
+                    )
+
 SOCIALS = [
-    ("ВКонтакте — хлебопечение", "https://vk.com/nhl_hleb", "VK"),
-    ("ВКонтакте — мясопереработка", "https://vk.com/nhl_meat", "VK·M"),
-    ("RuTube-канал", "https://rutube.ru/channel/25826706/", "RT"),
-    ("Мессенджер Max", "https://max.ru/join/g-rtERfQhoHcmQ-2YoOABL1bjXZvpYLBzDs3Wqu-kkc", "MAX"),
+    ("ВКонтакте — хлебопечение", "https://vk.com/nhl_hleb", SOCIAL_ICON_VK),
+    ("ВКонтакте — мясопереработка", "https://vk.com/nhl_meat", SOCIAL_ICON_VK),
+    ("RuTube-канал", "https://rutube.ru/channel/25826706/", SOCIAL_ICON_RUTUBE),
+    ("Мессенджер Max", "https://max.ru/join/g-rtERfQhoHcmQ-2YoOABL1bjXZvpYLBzDs3Wqu-kkc", SOCIAL_ICON_MAX),
 ]
 
 
@@ -1151,11 +1159,9 @@ def footer_col(title, items):
     return f'<div data-nhl-footer-col><div data-nhl-footer-col-title>{title}</div>{lis}</div>'
 
 
-def social_icon(label, href, text):
+def social_icon(label, href, glyph):
     return (f'<a href="{href}" title="{label}" aria-label="{label}">'
-            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">'
-            f'<text x="16" y="20" text-anchor="middle" font-size="10" font-weight="700" '
-            f'fill="currentColor" font-family="Arial, sans-serif">{text}</text></svg></a>')
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">{glyph}</svg></a>')
 
 
 footer_start = html.find('<footer')
