@@ -483,7 +483,7 @@ if tp_i >= 0:
     badge = ('<div class="flex items-center gap-primary-1/4 text-xs" style="height:24px;color:#ffffff;text-shadow:0 1px 4px rgba(0,0,0,0.7);">'
              '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#FFD700" class="h-4 w-4" style="filter:drop-shadow(0 1px 3px rgba(0,0,0,0.5))">'
              '<path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.4-6.1 3.4 1.4-6.8L2.2 9.1l6.9-.8z"/></svg>'
-             '<span class="font-medium" style="color:#FFD700;">4,8 на Яндекс Картах</span>'
+             '<span class="font-medium" style="color:#FFD700;">4,5 — оценка в Яндексе</span>'
              '<span style="color:#ffffff;opacity:0.95;">— отзывы клиентов ГК «НХЛ»</span></div>')
     html = html[:tp_i] + badge + html[tp_end:]
 
@@ -1024,7 +1024,7 @@ if tp2 >= 0:
     badge2 = ('<div class="flex items-center gap-primary-1/4 text-xs" style="height:24px">'
               '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#f5a623" class="h-4 w-4">'
               '<path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.4-6.1 3.4 1.4-6.8L2.2 9.1l6.9-.8z"/></svg>'
-              '<span class="font-medium">4,8 на Яндекс Картах</span>'
+              '<span class="font-medium">4,5 — оценка в Яндексе</span>'
               '<span class="opacity-80">— более 200 оценок</span></div>'
               '<div class="flex flex-wrap items-center justify-center gap-primary pt-primary-1/2">'
               + logos_row + "</div>")
