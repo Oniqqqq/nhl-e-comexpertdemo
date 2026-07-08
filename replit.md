@@ -22,7 +22,15 @@ _Replace the heading above with the project's name, and this line with one sente
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/powersheds-site/index.html` — собранная главная прототипа ГК «НХЛ» (генерируется, руками не править)
+- `artifacts/powersheds-site/index.orig.html` — нетронутый слепок powersheds.com (источник сборки)
+- `artifacts/powersheds-site/nhl-build/transform.py` — все контентные замены; запуск из папки powersheds-site: `python3 nhl-build/transform.py` (index.orig.html → index.html)
+- `artifacts/powersheds-site/nhl-build/products.json` — товары с gk-nhl.ru для вкладок «Популярное оборудование»
+- `artifacts/powersheds-site/public/assets/js/nhl.js` — анимации и интерактив (hero-слайдер, scroll-fill, marquee, табы, мегаменю)
+- `artifacts/powersheds-site/public/assets/css/nhl.css` — шрифты с кириллицей (Inter/Unbounded), оранжевый акцент НХЛ
+- `artifacts/powersheds-site/public/assets/images/nhl/` — медиа gk-nhl.ru (лого, фото, бренды, товары)
+- `docs/TZ-gk-nhl-adaptation.md` — ТЗ на адаптацию
+- Запуск сайта: `PORT=5173 BASE_PATH=/ pnpm --filter @workspace/powersheds-site run dev`
 
 ## Architecture decisions
 

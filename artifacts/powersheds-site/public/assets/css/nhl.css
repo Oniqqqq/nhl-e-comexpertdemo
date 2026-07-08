@@ -1,0 +1,64 @@
+/* Переопределения прототипа ГК «НХЛ» поверх app.css.
+   Шрифты с кириллицей + фирменный оранжевый акцент. */
+
+:root {
+  /* Оранжевый НХЛ #E48B1F вместо зелёного акцента Powersheds */
+  --color-accent: 33, 78%, 51%;
+}
+
+html {
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.font-headings {
+  font-family: "Unbounded", "Inter", sans-serif;
+  letter-spacing: 0.02em;
+}
+
+/* Мегаменю: панели растянуты на всю ширину под шапкой */
+[data-nhl-viewport] {
+  z-index: 40;
+}
+
+/* Мобильное меню (генерируется скриптом) */
+.nhl-mobile-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: calc(100vh - 8rem);
+  overflow-y: auto;
+  border-top: 1px solid hsla(0, 0%, 100%, 0.1);
+  padding: 1rem 1.25rem 2rem;
+  z-index: 50;
+}
+.nhl-mobile-menu .nhl-mob-group {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid hsla(0, 0%, 100%, 0.08);
+}
+.nhl-mobile-menu .nhl-mob-label {
+  opacity: 0.5;
+  margin-bottom: 0.5rem;
+}
+.nhl-mobile-menu .nhl-mob-link {
+  display: block;
+  padding: 0.35rem 0;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+/* Логотипы брендов-партнёров — приглушённые, цвет на ховере */
+[alt][src*="/brands/"] {
+  filter: grayscale(1);
+  opacity: 0.75;
+  transition: filter 0.3s ease, opacity 0.3s ease;
+}
+[alt][src*="/brands/"]:hover {
+  filter: none;
+  opacity: 1;
+}
+
+/* Фото товаров: белая подложка для каталожных снимков */
+[data-nhl-panel] .theme-grey.bg-background img {
+  background: #fff;
+}
